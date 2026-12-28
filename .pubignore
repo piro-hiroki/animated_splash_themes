@@ -1,0 +1,12 @@
+# .pubignore replaces .gitignore for `pub publish`, so repeat its entries here.
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+*.iml
+example/.dart_tool/
+example/build/
+
+# README previews are loaded from GitHub; keep them out of the published package.
+doc/
+tool/

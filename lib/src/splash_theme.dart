@@ -15,6 +15,9 @@ enum SplashStyle {
   /// アプリ名が拡大してホーム画面に遷移（X 風）
   expand,
 
+  /// 夜空に揺れるオーロラ + 瞬く星
+  aurora,
+
   /// 実行時にランダム選択
   random,
 }

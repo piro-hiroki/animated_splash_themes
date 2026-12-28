@@ -1,18 +1,41 @@
 # animated_splash_themes
 
-A Flutter package providing richly animated splash screens with 5 built-in styles.
+A Flutter package providing richly animated splash screens with 6 built-in styles.
 
 ## Styles
 
-| particles | neon | grid |
-|-----------|------|------|
-| ![particles](doc/particles.gif) | ![neon](doc/neon.gif) | ![grid](doc/grid.gif) |
-| Teal gradient with floating particles and glow effects | Dark background with neon glow, corner brackets, and scan lines | Light gray with grid background and orbital animation |
-
-| bounce | expand |
-|--------|--------|
-| ![bounce](doc/bounce.gif) | ![expand](doc/expand.gif) |
-| Colorful gradient with jumping icon and rotating ring | X-style zoom-out where the app name scales up and reveals the home screen (icon optional) |
+<table>
+  <tr>
+    <th>particles</th>
+    <th>neon</th>
+    <th>grid</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/piro-hiroki/animated_splash_themes/main/doc/particles.gif" width="220" alt="particles style"></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/piro-hiroki/animated_splash_themes/main/doc/neon.gif" width="220" alt="neon style"></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/piro-hiroki/animated_splash_themes/main/doc/grid.gif" width="220" alt="grid style"></td>
+  </tr>
+  <tr>
+    <td>Teal gradient with floating particles and glow effects</td>
+    <td>Dark background with neon glow, corner brackets, and scan lines</td>
+    <td>Light gray with grid background and orbital animation</td>
+  </tr>
+  <tr>
+    <th>bounce</th>
+    <th>expand</th>
+    <th>aurora</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/piro-hiroki/animated_splash_themes/main/doc/bounce.gif" width="220" alt="bounce style"></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/piro-hiroki/animated_splash_themes/main/doc/expand.gif" width="220" alt="expand style"></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/piro-hiroki/animated_splash_themes/main/doc/aurora.gif" width="220" alt="aurora style"></td>
+  </tr>
+  <tr>
+    <td>Colorful gradient with jumping icon and rotating ring</td>
+    <td>X-style zoom-out where the app name scales up and reveals the home screen (icon optional)</td>
+    <td>Night sky with flowing aurora ribbons, twinkling stars, and a softly glowing icon</td>
+  </tr>
+</table>
 
 `random` — randomly picks one of the above at runtime.
 
@@ -20,7 +43,7 @@ A Flutter package providing richly animated splash screens with 5 built-in style
 
 ```yaml
 dependencies:
-  animated_splash_themes: ^1.1.4
+  animated_splash_themes: ^1.2.0
 ```
 
 ## Usage
@@ -59,6 +82,20 @@ AnimatedSplashScreen(
   theme: SplashStyle.neon,
   backgroundColors: [Color(0xFF1A0030), Color(0xFF0D001A)],
   accentColor: Colors.purple,
+  nextScreen: const HomePage(),
+)
+```
+
+### Aurora style
+
+The aurora ribbons are tinted from `accentColor` (the other ribbons are hue-shifted from it), so one color re-themes the whole sky.
+
+```dart
+AnimatedSplashScreen(
+  appName: 'My App',
+  iconPath: 'assets/images/icon.png',
+  theme: SplashStyle.aurora,
+  accentColor: const Color(0xFFFF7AD9), // optional: pink aurora
   nextScreen: const HomePage(),
 )
 ```
@@ -105,5 +142,5 @@ AnimatedSplashScreen(
 ## Notes
 
 - The icon image should be square (recommended: 160×160 or larger)
-- Status bar style is automatically managed per style (Neon uses light icons)
+- Status bar style is automatically managed per style (Neon and Aurora use light icons)
 - All animations are pure Flutter — no native dependencies required

@@ -8,6 +8,7 @@ import 'styles/neon_style.dart';
 import 'styles/grid_style.dart';
 import 'styles/bounce_style.dart';
 import 'styles/expand_style.dart';
+import 'styles/aurora_style.dart';
 
 /// アニメーション付きスプラッシュ画面
 ///
@@ -96,7 +97,7 @@ class _AnimatedSplashScreenState extends State<AnimatedSplashScreen>
             .toList()[Random().nextInt(SplashStyle.values.length - 1)]
         : widget.theme;
 
-    if (_resolvedStyle == SplashStyle.neon) {
+    if (_resolvedStyle == SplashStyle.neon || _resolvedStyle == SplashStyle.aurora) {
       SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
         statusBarIconBrightness: Brightness.light,
         statusBarBrightness: Brightness.dark,
@@ -241,6 +242,10 @@ class _AnimatedSplashScreenState extends State<AnimatedSplashScreen>
       SplashStyle.expand => ExpandStyle(
           appName: widget.appName, appSubtitle: widget.appSubtitle,
           iconPath: widget.iconPath, anims: _anims,
+          backgroundColors: widget.backgroundColors, accentColor: widget.accentColor),
+      SplashStyle.aurora => AuroraStyle(
+          appName: widget.appName, appSubtitle: widget.appSubtitle,
+          iconPath: widget.iconPath!, anims: _anims,
           backgroundColors: widget.backgroundColors, accentColor: widget.accentColor),
       SplashStyle.random => const SizedBox.shrink(), // unreachable
     };
