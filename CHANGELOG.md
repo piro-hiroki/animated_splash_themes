@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0
+
+* Add `SplashStyle.aurora` — night sky with flowing aurora ribbons, twinkling stars, and a softly glowing icon
+* `accentColor` tints the aurora; the remaining ribbons are hue-shifted from it
+* Fix distorted README previews: re-record all GIFs without lossy compression artifacts and show them at one fixed width
+* Add widget tests covering every style
+* Keep preview GIFs out of the published package (`.pubignore`); the README loads them from GitHub
+
 ## 1.1.4
 
 * Shorten `pubspec.yaml` description to fit pub.dev's recommended 60–180 char range

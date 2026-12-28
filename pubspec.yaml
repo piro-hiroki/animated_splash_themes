@@ -1,8 +1,8 @@
 name: animated_splash_themes
 description: >-
-  Animated Flutter splash screens with 5 built-in styles (Particles, Neon, Grid,
-  Bounce, Expand): random selection, custom colors, configurable duration.
-version: 1.1.4
+  Animated Flutter splash screens with 6 built-in styles (Particles, Neon, Grid,
+  Bounce, Expand, Aurora): random selection, custom colors, configurable duration.
+version: 1.2.0
 repository: https://github.com/piro-hiroki/animated_splash_themes
 issue_tracker: https://github.com/piro-hiroki/animated_splash_themes/issues
 
