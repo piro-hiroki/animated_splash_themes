@@ -39,31 +39,34 @@ class _HomePageState extends State<_HomePage> {
     return Scaffold(
       appBar: AppBar(title: const Text('animated_splash_themes')),
       body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _DurationSlider(
-              value: _durationSeconds,
-              onChanged: (v) => setState(() => _durationSeconds = v),
-            ),
-            const SizedBox(height: 16),
-            ...SplashStyle.values
-                .where((s) => s != SplashStyle.random)
-                .map((style) => Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 6),
-                      child: ElevatedButton(
-                        onPressed: () => _launch(context, style),
-                        child: Text('Style: ${style.name}'),
-                      ),
-                    )),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
-              child: OutlinedButton(
-                onPressed: () => _launch(context, SplashStyle.random),
-                child: const Text('Style: random'),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _DurationSlider(
+                value: _durationSeconds,
+                onChanged: (v) => setState(() => _durationSeconds = v),
               ),
-            ),
-          ],
+              const SizedBox(height: 16),
+              ...SplashStyle.values
+                  .where((s) => s != SplashStyle.random)
+                  .map((style) => Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        child: ElevatedButton(
+                          onPressed: () => _launch(context, style),
+                          child: Text('Style: ${style.name}'),
+                        ),
+                      )),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: OutlinedButton(
+                  onPressed: () => _launch(context, SplashStyle.random),
+                  child: const Text('Style: random'),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
